@@ -199,6 +199,18 @@
         "darwin"
       ]
     },
+    "ci-parity.yml/three-way": {
+      "requires": [
+        "go",
+        "cargo",
+        "python3",
+        "git"
+      ],
+      "os": [
+        "linux",
+        "darwin"
+      ]
+    },
     "ci-wasm.yml/wasm": {
       "requires": [
         "go",
