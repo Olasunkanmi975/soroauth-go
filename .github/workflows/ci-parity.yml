@@ -175,12 +175,11 @@ jobs:
           key: rust-parity-${{ hashFiles('testdata/parity-rust/rust-toolchain.toml', 'testdata/parity-rust/Cargo.lock') }}
           restore-keys: |
             rust-parity-
-      - name: record tool versions
-        run: bash .github/scripts/record-tool-versions.sh go . python testdata/parity-python/requirements.txt
       - name: install the pinned python reference
         run: |
           python3 -m venv .venv-parity
           . .venv-parity/bin/activate
+          bash .github/scripts/record-tool-versions.sh go . python testdata/parity-python/requirements.txt
           pip install -r testdata/parity-python/requirements.txt
       - name: replay the committed golden vectors through go, rust and python
         run: |
