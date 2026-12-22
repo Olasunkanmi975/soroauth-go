@@ -323,19 +323,12 @@ jobs:
           restore-keys: contracts-${{ runner.os }}-
       - name: cargo test
         run: cargo test --workspace --locked
-      # The recorded RPC fixtures hold wasm built with `stellar contract build`,
-      # not plain `cargo build`. That command strips and optimizes the binary;
-      # the raw cargo artifact is larger and produces different transaction
-      # hashes, so the offline replay cannot match its recorded exchanges.
-      - name: install stellar-cli
-        working-directory: ${{ github.workspace }}
-        run: |
-          bash scripts/install-stellar-cli.sh
-          stellar --version
       - name: build every contract to wasm
+        # The same script the recording instructions use, so the bytes match
+        # the uploads in the committed RPC sessions (see build-wasm.sh).
         run: |
-          stellar contract build
-          test -f target/wasm32v1-none/release/modular_account.wasm
+          ./build-wasm.sh
+          sha256sum target/wasm32v1-none/release/*.wasm
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
@@ -409,13 +402,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      # offline.test.mjs imports @stellar/stellar-sdk from testdata/gen, which
-      # the generator's lockfile pins.
-      - name: install the pinned reference sdk
-        working-directory: testdata/gen
-        run: npm ci
       - name: install the browser and its system libraries
+        # offline.test.mjs builds its contract-credential vector with the
+        # pinned reference SDK in testdata/gen, so that tree needs its
+        # node_modules too.
         run: |
+          (cd testdata/gen && npm ci)
           cd examples/browser-passkey
           npm ci
           npx playwright install --with-deps chromium

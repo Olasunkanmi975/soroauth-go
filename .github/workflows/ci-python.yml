@@ -22,7 +22,9 @@ permissions:
 jobs:
   typecheck:
     name: stubs are type-correct
-    # Python 3.9 is not available on the ubuntu-latest (26.04) image.
+    # Pinned rather than ubuntu-latest: the job installs Python 3.9 (the
+    # floor below), and setup-python publishes no 3.9 build for Ubuntu
+    # 26.04, which ubuntu-latest now resolves to.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
