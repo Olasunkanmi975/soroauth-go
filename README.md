@@ -782,9 +782,9 @@ soroauth wasm-budget --json
 
 The default budget is 8 MiB (8388608 bytes), a ceiling set above the size the
 build actually produces (7562796 bytes, measured with go1.26.3 on linux/amd64,
-2026-12-22) rather than an aspiration. A binary exactly at the budget passes; only one
-strictly larger fails. `--prev-size` is optional, and a negative `delta` means
-the artifact shrank.
+2026-12-22) rather than an aspiration. A binary exactly at the budget passes;
+only one strictly larger fails. `--prev-size` is optional, and a negative
+`delta` means the artifact shrank.
 
 Stdout carries only the result, on the over-budget path too — the diagnostic
 goes to stderr — so `soroauth wasm-budget --json | jq .exceeded` works whether
