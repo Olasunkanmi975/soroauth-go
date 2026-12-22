@@ -304,6 +304,11 @@
       "os": [
         "linux",
         "darwin"
+      ],
+      "run": [
+        "install the pinned python reference",
+        "replay the committed golden vectors through go, rust and python",
+        "negative control: a deliberately broken implementation fails"
       ]
     },
     "ci-wasm.yml/wasm": {
